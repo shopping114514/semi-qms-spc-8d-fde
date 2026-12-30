@@ -1,5 +1,6 @@
-# Semi-QMS-SPC-8D-FDE
+# Semi-QMS-SPC-8D-FDE（Antigravity Edition）
 
+> **实现版本**：`Antigravity Edition (v1.0.0-antigravity)`  
 > **半导体 QMS 产线 SPC 工艺漂移监控、晶圆良率分析与 AI 辅助 8D 报告助手**  
 > 面向半导体工业软件 FDE（前沿部署工程师）质量主线（QMS）交付与产线数据分析场景构建的生产级原型。
 

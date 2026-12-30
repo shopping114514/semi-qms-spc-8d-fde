@@ -29,6 +29,10 @@ flowchart LR
 - **人机边界清晰的 AI 8D 报告助手**：大模型基于确定性统计结果自动起草 **D1–D8 报告草稿**，所有数字严格绑定源数据；根因定责、临时围堵放行与最终签核强制由人工确认（HITL）。
 - **自动化 Eval 校验**：验证 SPC 判异准确率 100%、根因机台 Top-1/Top-3 命中率以及 8D 报告关键数值零幻觉率。
 
+## 运行效果预览
+
+![Semi-QMS-SPC-8D-FDE Web Dashboard](docs/screenshots/demo.png)
+
 ## 快速开始
 
 ```bash

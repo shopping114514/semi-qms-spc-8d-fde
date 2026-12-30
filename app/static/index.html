@@ -5,119 +5,211 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Semi-QMS-SPC-8D-FDE | Antigravity Edition</title>
   <style>
-    :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --danger:#f87171; --ok:#34d399; --warn:#fbbf24; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
-    header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; background:#0b1220; }
-    header h1 { margin:0; font-size:18px; }
-    .badge { font-size:12px; padding:4px 10px; border-radius:999px; background:#0c4a6e; color:#7dd3fc; border:1px solid #0284c7; }
-    .tabs { display:flex; gap:8px; padding:12px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
-    .tab { padding:8px 16px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; font-size:14px; }
-    .tab.active { background:var(--accent); color:#0f172a; font-weight:600; border-color:var(--accent); }
-    main { max-width:1180px; margin:20px auto; padding:0 20px 40px; }
-    .panel { display:none; }
-    .panel.active { display:block; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
-    input, select, textarea { width:100%; background:#0f172a; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px; font-size:13px; margin-top:6px; }
-    button.primary { background:var(--accent); color:#0f172a; border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; margin-top:10px; }
-    button.ok { background:var(--ok); color:#064e3b; border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; margin-top:10px; }
-    pre { background:#0b1220; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12px; white-space:pre-wrap; }
-    .kpi-row { display:flex; gap:12px; flex-wrap:wrap; margin:10px 0; }
-    .kpi { background:#0b1220; border:1px solid var(--line); border-radius:8px; padding:10px 14px; min-width:130px; }
-    .kpi .label { color:var(--muted); font-size:12px; }
-    .kpi .val { font-size:20px; font-weight:700; margin-top:4px; }
-    .wafer-wrap { display:flex; justify-content:center; align-items:center; padding:10px; background:#0b1220; border-radius:10px; border:1px solid var(--line); }
+    /* Grafana-Inspired Industrial Quality Telemetry Dashboard */
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --elevated: #21262d;
+      --line: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --alarm: #ff453a;
+      --warn: #f0883e;
+      --ok: #3fb950;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.5;
+    }
+    header {
+      background: #090d12; border-bottom: 1px solid var(--line);
+      padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 15.5px; font-weight: 700; }
+    header .sub { font-size: 11.5px; color: var(--muted); }
+    .badge {
+      font-size: 11.5px; padding: 4px 10px; border-radius: 6px;
+      background: rgba(88,166,255,.12); color: #79c0ff; border: 1px solid rgba(88,166,255,.4);
+      font-family: Consolas, monospace;
+    }
+    .nav {
+      display: flex; gap: 6px; padding: 10px 24px;
+      background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      padding: 7px 14px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); cursor: pointer; font-size: 13px;
+    }
+    .tab:hover { color: var(--text); background: var(--elevated); }
+    .tab.active { background: rgba(88,166,255,.15); color: #79c0ff; border-color: rgba(88,166,255,.45); font-weight: 600; }
+
+    main { max-width: 1220px; margin: 18px auto; padding: 0 20px 32px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; padding: 16px; margin-bottom: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    select, input, textarea {
+      background: #0d1117; color: var(--text); border: 1px solid var(--line);
+      border-radius: 7px; padding: 8px 11px; font-size: 13px;
+    }
+    button.primary {
+      background: #1f6feb; color: #fff; border: none; border-radius: 7px;
+      padding: 8px 15px; font-weight: 600; cursor: pointer; font-size: 13px;
+    }
+    button.ok {
+      background: #238636; color: #fff; border: none; border-radius: 7px;
+      padding: 8px 15px; font-weight: 600; cursor: pointer; font-size: 13px; margin-top: 10px;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    .kpi {
+      background: #0d1117; border: 1px solid var(--line); border-top: 3px solid var(--accent);
+      border-radius: 8px; padding: 12px 14px;
+    }
+    .kpi.alarm { border-top-color: var(--alarm); }
+    .kpi.ok { border-top-color: var(--ok); }
+    .kpi .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 21px; font-weight: 700; margin-top: 4px; font-family: Consolas, monospace; }
+
+    .chart-box {
+      background: #0a0e14; border: 1px solid var(--line); border-radius: 9px;
+      padding: 14px 16px; margin-bottom: 14px;
+    }
+    .chart-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted); margin-bottom: 8px;
+    }
+    .legend { display: flex; gap: 14px; font-size: 11.5px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: #0d1117; }
+    .rule-tag {
+      font-family: Consolas, monospace; font-size: 11px; padding: 2px 7px; border-radius: 4px;
+      background: rgba(255,69,58,.15); color: #ff7b72; border: 1px solid rgba(255,69,58,.4);
+    }
+    pre {
+      background: #0a0e14; border: 1px solid var(--line); border-radius: 8px;
+      padding: 12px; overflow: auto; font-size: 12px; white-space: pre-wrap; color: #c9d1d9;
+    }
+    .wafer-wrap { display: flex; justify-content: center; padding: 14px; background: #0a0e14; border-radius: 9px; border: 1px solid var(--line); }
   </style>
 </head>
 <body>
   <header>
-    <h1>Semi-QMS-SPC-8D-FDE · 半导体质量监控、晶圆空间分析与 8D 助手</h1>
-    <span class="badge">Antigravity Edition</span>
+    <div>
+      <h1>SEMI QMS · 产线 SPC 漂移监控、Wafer Map 良率与 8D 助手</h1>
+      <div class="sub">Deterministic Xbar-R & Western Electric Rules · Spatial Defect Clustering · HITL 8D Governance</div>
+    </div>
+    <span class="badge">Antigravity Edition v1.0</span>
   </header>
 
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('spc', this)">1. SPC 工艺漂移控制图</button>
-    <button class="tab" onclick="switchTab('wafer', this)">2. 多维良率 & Wafer Map 空间分析</button>
-    <button class="tab" onclick="switchTab('report8d', this)">3. AI 辅助 8D 报告 & 人工签核 (HITL)</button>
-    <button class="tab" onclick="switchTab('eval', this)">4. 自动化 Eval 评测看板</button>
-  </div>
+  <nav class="nav">
+    <button class="tab active" onclick="switchTab('spc', this)">01 · SPC 工艺漂移监控</button>
+    <button class="tab" onclick="switchTab('wafer', this)">02 · 多维良率 & Wafer Map</button>
+    <button class="tab" onclick="switchTab('report8d', this)">03 · AI 8D 报告 & 人工签核</button>
+    <button class="tab" onclick="switchTab('eval', this)">04 · 自动化 Eval 评测</button>
+  </nav>
 
   <main>
     <!-- Tab 1: SPC -->
     <section id="tab-spc" class="panel active">
       <div class="card">
-        <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
-          <div style="min-width:220px;">
-            <label>选择监控机台（焊线拉力 wire_pull_gf）</label>
-            <select id="spcEqp">
-              <option value="WB-01">WB-01（稳态正常基线）</option>
-              <option value="WB-02" selected>WB-02（第16组起工艺漂移失控）</option>
-              <option value="WB-03">WB-03（清洗脏数据后恢复稳态）</option>
+        <div class="toolbar">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:12.5px;color:var(--muted);">监控机台与量测参数：</span>
+            <select id="spcEqp" onchange="loadSpc()">
+              <option value="WB-01">WB-01 · wire_pull_gf（稳态正常基线）</option>
+              <option value="WB-02" selected>WB-02 · wire_pull_gf（第16组起工艺漂移失控）</option>
+              <option value="WB-03">WB-03 · wire_pull_gf（清洗脏数据后恢复稳态）</option>
             </select>
           </div>
-          <button class="primary" onclick="loadSpc()">运行确定性 SPC 判异</button>
+          <button class="primary" onclick="loadSpc()">刷新确定性 SPC 判异</button>
         </div>
-        <div class="kpi-row" id="spcKpis"></div>
-        <div style="background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;">
-          <svg id="spcSvg" viewBox="0 0 820 260" style="width:100%;height:auto;"></svg>
+
+        <div class="kpi-grid" id="spcKpis"></div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <span><b>Xbar 均值控制图（Wire Pull Force, gf）</b> · 基线前 12 组锁定控制限</span>
+            <div class="legend">
+              <span><i class="dot" style="background:#58a6ff"></i>正常受控点</span>
+              <span><i class="dot" style="background:#ff453a"></i>触发判异失控点</span>
+              <span><i class="dot" style="background:#3fb950"></i>中心线 CL</span>
+            </div>
+          </div>
+          <svg id="spcSvg" viewBox="0 0 880 265" style="width:100%;height:auto;display:block;"></svg>
         </div>
-        <pre id="spcAlerts" style="margin-top:12px;"></pre>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;">判异告警明细（最新触发）</div>
+        <table>
+          <thead><tr><th>子组号</th><th>样本均值 Xbar (gf)</th><th>触发确定性规则</th><th>处置建议</th></tr></thead>
+          <tbody id="spcAlertTable"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- Tab 2: Wafer Map & Yield -->
+    <!-- Tab 2 -->
     <section id="tab-wafer" class="panel">
-      <div class="grid">
+      <div class="grid-2">
         <div class="card">
-          <h3 style="margin-top:0;">Wafer Map 二维空间缺陷模式识别（GIS 空间统计）</h3>
-          <select id="waferSelect" onchange="loadWafer()">
-            <option value="WAFER-001">WAFER-001 (WB-01 · RANDOM 随机高良率)</option>
-            <option value="WAFER-002" selected>WAFER-002 (WB-02 · EDGE_RING 边缘环失效)</option>
-            <option value="WAFER-003">WAFER-003 (WB-02 CH-B · CLUSTER 局部簇状聚集)</option>
-          </select>
-          <div id="waferMeta" style="margin:10px 0;font-size:13px;"></div>
+          <div class="toolbar" style="margin-bottom:10px;">
+            <b>Wafer Map 二维空间缺陷模式识别</b>
+            <select id="waferSelect" onchange="loadWafer()">
+              <option value="WAFER-001">WAFER-001 (RANDOM)</option>
+              <option value="WAFER-002" selected>WAFER-002 (EDGE_RING)</option>
+              <option value="WAFER-003">WAFER-003 (CLUSTER)</option>
+            </select>
+          </div>
+          <div id="waferMeta" style="margin-bottom:10px;font-size:13px;"></div>
           <div class="wafer-wrap">
             <svg id="waferSvg" width="320" height="320" viewBox="0 0 320 320"></svg>
           </div>
         </div>
         <div class="card">
-          <h3 style="margin-top:0;">多维良率钻取（机台 / 腔室 / 班次）</h3>
+          <b style="display:block;margin-bottom:10px;">多维良率钻取（机台 / 腔室 / 班次）</b>
           <pre id="yieldOut">加载中...</pre>
         </div>
       </div>
     </section>
 
-    <!-- Tab 3: 8D HITL -->
+    <!-- Tab 3 -->
     <section id="tab-report8d" class="panel">
-      <div class="grid">
+      <div class="grid-2">
         <div class="card">
-          <h3 style="margin-top:0;">① 生成 AI 8D 草稿（严格绑定统计事实）</h3>
-          <label>异常机台</label><input id="d8Eqp" value="WB-02" />
-          <label style="display:block;margin-top:8px;">关联异常晶圆</label><input id="d8Wafer" value="WAFER-002" />
+          <b style="display:block;margin-bottom:10px;">① 生成 AI 8D 草稿（严格绑定统计事实）</b>
+          <input id="d8Eqp" value="WB-02" style="width:100%;margin-bottom:8px;" />
+          <input id="d8Wafer" value="WAFER-002" style="width:100%;margin-bottom:8px;" />
           <button class="primary" onclick="draft8D()">一键起草 8D 报告 + 零幻觉校验</button>
-          <pre id="d8DraftOut" style="margin-top:12px;">点击按钮生成结构化 D1–D8 报告草稿...</pre>
+          <pre id="d8DraftOut" style="margin-top:10px;">点击按钮生成结构化 D1–D8 报告草稿...</pre>
         </div>
         <div class="card">
-          <h3 style="margin-top:0;">② 质量工程师人工审签（HITL 门禁）</h3>
-          <p style="font-size:13px;color:var(--muted);">遵循工程红线：AI 生成草稿仅处于 <code>DRAFT</code> 状态，必须经工程师填写确认根因并签核后方可变为 <code>APPROVED</code>。</p>
-          <label>待签核报告 ID</label><input id="approveId" placeholder="生成草稿后自动填入" />
-          <label style="display:block;margin-top:8px;">审核质量工程师</label><input id="approveBy" value="QE-Zhang" />
-          <label style="display:block;margin-top:8px;">人工最终确认根因</label>
-          <textarea id="approveCause" rows="3">确认 WB-02 边缘温场加热丝阻值偏大导致边缘环焊线拉力漂移，已完成更换校准并复检 3 批达标。</textarea>
+          <b style="display:block;margin-bottom:8px;">② 质量工程师人工审签（HITL 门禁）</b>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">AI 生成草稿仅处于 DRAFT 状态，必须经工程师确认根因并签核后方可放行。</p>
+          <input id="approveId" placeholder="报告 ID" style="width:100%;margin-bottom:8px;" />
+          <input id="approveBy" value="QE-Zhang" style="width:100%;margin-bottom:8px;" />
+          <textarea id="approveCause" rows="3" style="width:100%;">确认 WB-02 边缘温场加热丝阻值偏大导致拉力漂移，已更换校准并复检 3 批达标。</textarea>
           <button class="ok" onclick="approve8D()">人工签核放行 (APPROVED)</button>
-          <pre id="approveOut" style="margin-top:12px;"></pre>
+          <pre id="approveOut" style="margin-top:10px;"></pre>
         </div>
       </div>
     </section>
 
-    <!-- Tab 4: Eval -->
+    <!-- Tab 4 -->
     <section id="tab-eval" class="panel">
       <div class="card">
-        <h3 style="margin-top:0;">自动化 QMS Eval 评测（可写入简历的量化指标）</h3>
+        <b style="display:block;margin-bottom:10px;">自动化 QMS Eval 评测看板</b>
         <button class="primary" onclick="runEval()">一键运行全链路 Eval</button>
-        <pre id="evalOut" style="margin-top:12px;">点击按钮验证 SPC 判异准确率、Wafer 空间分类准确率、根因机台命中率与 8D 零幻觉率...</pre>
+        <pre id="evalOut" style="margin-top:12px;"></pre>
       </div>
     </section>
   </main>
@@ -137,15 +229,18 @@
         method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({eqp_id: eqp})
       });
       const data = await res.json();
-      const statusColor = data.status === 'IN_CONTROL' ? '#34d399' : '#f87171';
+      const ok = data.status === 'IN_CONTROL';
       document.getElementById('spcKpis').innerHTML = `
-        <div class="kpi"><div class="label">受控状态</div><div class="val" style="color:${statusColor}">${data.status}</div></div>
-        <div class="kpi"><div class="label">过程能力 Cpk</div><div class="val">${data.stats.cpk}</div></div>
-        <div class="kpi"><div class="label">判异告警数</div><div class="val" style="color:${data.alert_count>0?'#f87171':'#34d399'}">${data.alert_count}</div></div>
-        <div class="kpi"><div class="label">UCL / CL / LCL</div><div class="val" style="font-size:14px">${data.control_limits.ucl_xbar} / ${data.control_limits.cl_xbar} / ${data.control_limits.lcl_xbar}</div></div>
+        <div class="kpi ${ok?'ok':'alarm'}"><div class="lbl">受控状态</div><div class="val" style="color:${ok?'#3fb950':'#ff453a'}">${data.status}</div></div>
+        <div class="kpi"><div class="lbl">过程能力 Cpk</div><div class="val">${data.stats.cpk}</div></div>
+        <div class="kpi ${data.alert_count>0?'alarm':'ok'}"><div class="lbl">触发判异告警</div><div class="val" style="color:${data.alert_count>0?'#ff453a':'#3fb950'}">${data.alert_count} 条</div></div>
+        <div class="kpi"><div class="lbl">控制限 UCL / CL / LCL</div><div class="val" style="font-size:14px;padding-top:5px;">${data.control_limits.ucl_xbar} / ${data.control_limits.cl_xbar} / ${data.control_limits.lcl_xbar}</div></div>
       `;
       renderSpcSvg(data);
-      document.getElementById('spcAlerts').textContent = JSON.stringify(data.alerts, null, 2);
+      const alerts = (data.alerts || []).slice(0, 6);
+      document.getElementById('spcAlertTable').innerHTML = alerts.length
+        ? alerts.map(a => `<tr><td>SG #${a.subgroup_id}</td><td><code>${a.xbar}</code></td><td><span class="rule-tag">${a.rule}</span></td><td style="color:#8b949e">建议核查 ${data.eqp_id} 键合参数与温场并人工评估 Hold</td></tr>`).join('')
+        : '<tr><td colspan="4" style="color:#3fb950;text-align:center;">✅ 当前机台处于稳态受控，无判异告警</td></tr>';
     }
 
     function renderSpcSvg(data) {
@@ -153,24 +248,43 @@
       const pts = data.points || [];
       const ucl = data.control_limits.ucl_xbar, cl = data.control_limits.cl_xbar, lcl = data.control_limits.lcl_xbar;
       const vals = pts.map(p => p.xbar).concat([ucl, lcl]);
-      const minV = Math.min(...vals) - 0.3, maxV = Math.max(...vals) + 0.3;
-      const xMap = i => 55 + (i / Math.max(1, pts.length - 1)) * 730;
-      const yMap = v => 225 - ((v - minV) / (maxV - minV)) * 195;
+      const minV = Math.min(...vals) - 0.25, maxV = Math.max(...vals) + 0.25;
+      const xMap = i => 64 + (i / Math.max(1, pts.length - 1)) * 786;
+      const yMap = v => 228 - ((v - minV) / (maxV - minV)) * 195;
 
       let html = '';
-      // Control lines
-      [[ucl, '#f87171', 'UCL'], [cl, '#34d399', 'CL'], [lcl, '#f87171', 'LCL']].forEach(([v, col, lbl]) => {
+      // Shaded normal control band between UCL and LCL
+      const yUcl = yMap(ucl), yLcl = yMap(lcl);
+      html += `<rect x="64" y="${yUcl}" width="786" height="${Math.max(1, yLcl - yUcl)}" fill="rgba(63,185,80,0.06)"/>`;
+      // Gridlines & Y labels
+      for (let k = 0; k <= 4; k++) {
+        const v = minV + (k / 4) * (maxV - minV);
         const y = yMap(v);
-        html += `<line x1="50" y1="${y}" x2="795" y2="${y}" stroke="${col}" stroke-dasharray="${lbl==='CL'?'':'6 4'}" stroke-width="1.5"/>`;
-        html += `<text x="6" y="${y+4}" fill="${col}" font-size="11">${lbl}</text>`;
+        html += `<line x1="64" y1="${y}" x2="850" y2="${y}" stroke="#21262d" stroke-width="1"/>`;
+        html += `<text x="56" y="${y+4}" text-anchor="end" fill="#6e7681" font-size="10.5" font-family="Consolas">${v.toFixed(2)}</text>`;
+      }
+      // Control lines
+      [[ucl, '#ff453a', 'UCL'], [cl, '#3fb950', 'CL'], [lcl, '#ff453a', 'LCL']].forEach(([v, col, lbl]) => {
+        const y = yMap(v);
+        html += `<line x1="64" y1="${y}" x2="850" y2="${y}" stroke="${col}" stroke-dasharray="${lbl==='CL'?'':'6 4'}" stroke-width="1.5"/>`;
+        html += `<text x="855" y="${y+4}" fill="${col}" font-size="10.5" font-weight="700" font-family="Consolas">${lbl}</text>`;
+      });
+      // X-axis ticks
+      pts.forEach((p, i) => {
+        if (i % 4 === 0 || i === pts.length - 1) {
+          html += `<text x="${xMap(i)}" y="250" text-anchor="middle" fill="#6e7681" font-size="10.5" font-family="Consolas">SG${p.subgroup_id}</text>`;
+        }
       });
       // Polyline
       const poly = pts.map((p, i) => `${xMap(i)},${yMap(p.xbar)}`).join(' ');
-      html += `<polyline fill="none" stroke="#38bdf8" stroke-width="2" points="${poly}"/>`;
+      html += `<polyline fill="none" stroke="#58a6ff" stroke-width="2.2" points="${poly}"/>`;
       // Points
       pts.forEach((p, i) => {
         const bad = p.violations && p.violations.length > 0;
-        html += `<circle cx="${xMap(i)}" cy="${yMap(p.xbar)}" r="${bad?5.5:3.5}" fill="${bad?'#f87171':'#38bdf8'}"><title>SG#${p.subgroup_id}: ${p.xbar} ${p.violations.join(',')}</title></circle>`;
+        if (bad) {
+          html += `<circle cx="${xMap(i)}" cy="${yMap(p.xbar)}" r="9" fill="rgba(255,69,58,0.22)"/>`;
+        }
+        html += `<circle cx="${xMap(i)}" cy="${yMap(p.xbar)}" r="${bad?4.8:3.3}" fill="${bad?'#ff453a':'#58a6ff'}" stroke="#0d1117" stroke-width="1"><title>SG#${p.subgroup_id}: ${p.xbar}</title></circle>`;
       });
       svg.innerHTML = html;
     }
@@ -180,13 +294,12 @@
       const res = await fetch('/api/qms/wafer/' + wid);
       const data = await res.json();
       document.getElementById('waferMeta').innerHTML =
-        `<b>模式判定：</b><span style="color:${data.defect_pattern==='RANDOM'?'#34d399':'#f87171'};font-weight:700">${data.defect_pattern}</span> ｜ ` +
-        `<b>良率：</b>${data.yield_pct}%<br/><span style="color:#94a3b8">${data.pattern_reason}</span>`;
+        `<b>模式判定：</b><span style="color:${data.defect_pattern==='RANDOM'?'#3fb950':'#ff453a'};font-weight:700">${data.defect_pattern}</span> ｜ <b>良率：</b>${data.yield_pct}%<br/><span style="color:#8b949e">${data.pattern_reason}</span>`;
       const svg = document.getElementById('waferSvg');
-      let html = `<circle cx="160" cy="160" r="154" fill="#0f172a" stroke="#475569" stroke-width="2"/>`;
+      let html = `<circle cx="160" cy="160" r="154" fill="#0d1117" stroke="#30363d" stroke-width="2"/>`;
       (data.dies || []).forEach(d => {
         const px = 12 + d.x * 15, py = 12 + d.y * 15;
-        html += `<rect x="${px}" y="${py}" width="12" height="12" rx="2" fill="${d.is_pass?'#10b981':'#ef4444'}"><title>(${d.x},${d.y}) ${d.is_pass?'PASS':'NG Bin '+d.bin_code}</title></rect>`;
+        html += `<rect x="${px}" y="${py}" width="12" height="12" rx="2" fill="${d.is_pass?'#238636':'#ff453a'}"/>`;
       });
       svg.innerHTML = html;
     }
@@ -197,9 +310,9 @@
     }
 
     async function draft8D() {
-      const payload = { eqp_id: document.getElementById('d8Eqp').value, wafer_id: document.getElementById('d8Wafer').value };
       const res = await fetch('/api/qms/8d/draft', {
-        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({eqp_id: document.getElementById('d8Eqp').value, wafer_id: document.getElementById('d8Wafer').value})
       });
       const data = await res.json();
       document.getElementById('approveId').value = data.report_id;
@@ -208,12 +321,9 @@
 
     async function approve8D() {
       const id = document.getElementById('approveId').value.trim();
-      const payload = {
-        approved_by: document.getElementById('approveBy').value,
-        final_root_cause: document.getElementById('approveCause').value,
-      };
       const res = await fetch(`/api/qms/8d/${id}/approve`, {
-        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({approved_by: document.getElementById('approveBy').value, final_root_cause: document.getElementById('approveCause').value})
       });
       document.getElementById('approveOut').textContent = JSON.stringify(await res.json(), null, 2);
     }

@@ -31,14 +31,14 @@ flowchart LR
 
 ## 运行效果预览与 UI 优化前后对比
 
-> **设计调性**：参考 **Grafana 工业时序监控大屏** 规范，将 v1.0 基础折线图升级为高信噪比的产线质量遥测看板。
-> - **KPI 顶部色条分层**：4 项核心指标（受控状态、Cpk、判异告警数、控制限）使用语义顶条强化异常感知；
-> - **控制图可读性增强**：新增 Y 轴数值刻度、X 轴子组刻度（`SG1..SG25`）、水平网格线、±3σ 正常控制带阴影及失控点发光警示圈；
-> - **结构化告警明细**：将底部 raw JSON 告警数组重构为清晰的告警明细表，直接关联触发规则与处置建议。
+> **v2.1 升级说明（基于 17 库四步法 UI 设计工作流）**：
+> 1. **审美定调（`ui-ux-pro-max` + `taste-skill`）**：升级为深曜黑半导体洁净室精密仪表台（`#09090B` / `#111113` / `#27272A`），主操作键改用高对比纯白 `#FAFAFA`，消除传统亮蓝按钮与冗余编号标签。
+> 2. **去嵌套与高信噪比（`impeccable` + `Lucide`）**：移除 4 个 KPI 卡片的彩色顶部粗条与嵌套框，重构为一体化 4 栏精密指标带（1px 竖线分隔 + `tabular-nums` 等宽对齐），全站接入统一 `1.65px` Lucide 线性图标。
+> 3. **微交互与真机验收（`emil-design-eng` + `Sonner` + `Playwright`）**：按 `cubic-bezier(0.23, 1, 0.32, 1)` 规范打磨交互反馈并新增右下角 Sonner 轻提示；经 Playwright 真实浏览器验证桌面端/移动端零横向溢出、SPC 判异曲线与告警表清晰可读。
 
-| 优化前（v1.0 基础原型） | 优化后（v2.0 Grafana 监控大屏风格） |
+| 优化前（v1.0 基础原型） | 优化后（v2.1 半导体精密仪表台） |
 | :---: | :---: |
-| ![Before v1.0](docs/screenshots/demo_v1_before.png) | ![After v2.0](docs/screenshots/demo.png) |
+| ![Before v1.0](docs/screenshots/demo_v1_before.png) | ![After v2.1](docs/screenshots/demo.png) |
 
 ## 快速开始
 
